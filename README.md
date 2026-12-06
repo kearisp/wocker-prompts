@@ -8,7 +8,7 @@
 
 [![npm total downloads](https://img.shields.io/npm/dt/@wocker/prompts.svg)](https://www.npmjs.com/package/@wocker/prompts)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/@wocker/prompts)](https://bundlephobia.com/package/@wocker/prompts)
-![Coverage](https://gist.githubusercontent.com/kearisp/f17f46c6332ea3bb043f27b0bddefa9f/raw/coverage-wocker-prompts-latest.svg)
+[![Coverage](https://gist.githubusercontent.com/kearisp/f17f46c6332ea3bb043f27b0bddefa9f/raw/coverage-wocker-prompts-latest.svg)](https://github.com/kearisp/wocker-prompts/actions/workflows/publish-latest.yml)
 
 
 ## Installation
@@ -84,6 +84,8 @@ const tags = await promptSelect({
     options: ["web", "docker", "api"]
 });
 ```
+
+In multiple mode, `Space` toggles the highlighted option, `Ctrl+A` selects all options or, when all are already selected, clears the selection, and `Enter` confirms.
 
 ### promptPath
 
