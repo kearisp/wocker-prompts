@@ -20,6 +20,7 @@ import {validatePrompt} from "./validation/validatePrompt";
 import {prepareMessage} from "./tools/prepareMessage";
 import {prepareValue} from "./tools/prepareValue";
 import {prepareHelp} from "./tools/prepareHelp";
+import {messages} from "./messages";
 
 
 type SelectValue = string | string[];
@@ -129,7 +130,9 @@ const selectView = <
                 return;
             }
 
-            setValues(options.map(o => o.value));
+            const allSelected = options.every((option) => values.includes(option.value));
+
+            setValues(allSelected ? [] : options.map((option) => option.value));
             return;
         }
 
@@ -199,7 +202,7 @@ const selectView = <
             `${icon} `,
             theme.style.message(message, status),
             showHint
-                ? theme.style.help("(Use arrow keys)") + " "
+                ? theme.style.help(multiple ? messages.multipleSelectHint : messages.selectHint) + " "
                 : "",
             status !== "done"
                 ? `\n${page}`
