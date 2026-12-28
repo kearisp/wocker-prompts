@@ -7,6 +7,8 @@ export const messages = {
     minArrayLength: (min: number) => `The value must have at least ${min} items.`,
     maxArrayLength: (max: number) => `The value must not exceed ${max} items.`,
     custom: "Invalid value",
+    selectHint: "(Use arrow keys)",
+    multipleSelectHint: "(↑↓ move, Space select, Ctrl+A all, Enter confirm)",
     volume: {
         notAString: "Volume name should be string.",
         tooLong: "Volume name must not exceed 255 characters.",

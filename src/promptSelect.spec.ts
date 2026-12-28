@@ -87,6 +87,34 @@ describe("promptSelect", () => {
             },
             actions: [{name: "a", ctrl: true}, "return"],
             result: ["Foo", "Bar"]
+        },
+        {
+            config: {
+                message: "Deselect all multiple",
+                multiple: true,
+                options: ["Foo", "Bar"]
+            },
+            actions: [{name: "a", ctrl: true}, {name: "a", ctrl: true}, "return"],
+            result: []
+        },
+        {
+            config: {
+                message: "Select all over partial selection",
+                multiple: true,
+                options: ["Foo", "Bar"]
+            },
+            actions: ["space", {name: "a", ctrl: true}, "return"],
+            result: ["Foo", "Bar"]
+        },
+        {
+            config: {
+                message: "Deselect all over default selection",
+                multiple: true,
+                options: ["Foo", "Bar"],
+                default: ["Foo", "Bar"]
+            },
+            actions: [{name: "a", ctrl: true}, "return"],
+            result: []
         }
     ])("should process $config.message", async ({config, actions, result}) => {
         const {events, answer} = await customRender(promptSelect as any, config);
@@ -131,6 +159,30 @@ describe("promptSelect", () => {
         await events.keypress("return");
 
         await expect(answer).resolves.toEqual("Option 1");
+    });
+
+    it("should show the multiple select hint until the first keypress", async () => {
+        const config = {
+            message: "Select",
+            multiple: true,
+            options: ["Option 1", "Option 2"]
+        };
+
+        const {
+            getScreen,
+            events,
+            answer
+        } = await customRender(promptSelect as any, config);
+
+        expect(getScreen()).toMatchInlineSnapshot(`\n"? Select: (↑↓ move, Space select, Ctrl+A all, Enter confirm)\n❯ ◌ Option 1\n  ◌ Option 2"\n`);
+
+        await events.keypress({name: "a", ctrl: true});
+
+        expect(getScreen()).toMatchInlineSnapshot(`\n"? Select:\n❯ ◉ Option 1\n  ◉ Option 2"\n`);
+
+        await events.keypress("return");
+
+        await expect(answer).resolves.toEqual(["Option 1", "Option 2"]);
     });
 
     it.each([
